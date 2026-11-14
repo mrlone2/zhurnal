@@ -2373,6 +2373,278 @@
       color: #E0E7FF;
     }
 
+    /* Фишка вкладки «Должники»: Дисциплина оплат, Скоро к оплате и Последние поступления */
+    .congrats-emblem-wrap {
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .congrats-emblem-wrap:active {
+      transform: scale(0.92);
+    }
+    .congrats-emblem-wrap.is-bursting {
+      animation: congratsPop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes congratsPop {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.16) rotate(-5deg); }
+      70% { transform: scale(0.96) rotate(3deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .debt-sparkle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: debtSparkleFly 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes debtSparkleFly {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.5);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(1.25);
+      }
+    }
+
+    .debt-extra-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 12px;
+      animation: fadeTabIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .debt-discipline-card,
+    .debt-extra-section {
+      background: rgba(255, 255, 255, 0.74);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: var(--card-shadow);
+      padding: 16px 18px;
+    }
+    .ddc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .ddc-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .ddc-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(99, 102, 241, 0.16));
+      color: #059669;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ddc-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .ddc-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+    .ddc-percent-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.14);
+      color: #059669;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ddc-percent-pill.is-mid {
+      background: rgba(99, 102, 241, 0.14);
+      color: #4F46E5;
+    }
+    .ddc-percent-pill.is-low {
+      background: rgba(245, 158, 11, 0.16);
+      color: #D97706;
+    }
+    .ddc-bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.1);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .ddc-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #34D399, #10B981);
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ddc-bar-fill.is-mid {
+      background: linear-gradient(90deg, #818CF8, #6366F1);
+    }
+    .ddc-bar-fill.is-low {
+      background: linear-gradient(90deg, #FBBF24, #F59E0B);
+    }
+    .ddc-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+    .ddc-foot strong {
+      color: var(--text-main);
+      font-weight: 800;
+    }
+
+    .des-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .des-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .des-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.11);
+      color: #4F46E5;
+    }
+    .des-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .debt-mini-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.18s ease;
+    }
+    .debt-mini-row:active {
+      transform: scale(0.98);
+    }
+    .dmr-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .dmr-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+    .dmr-info {
+      min-width: 0;
+    }
+    .dmr-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dmr-meta {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+    .dmr-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .dmr-price {
+      font-size: 13px;
+      font-weight: 800;
+      color: #059669;
+    }
+    .dmr-price.is-upcoming {
+      color: #4F46E5;
+    }
+    .debt-prepay-btn {
+      border: none;
+      border-radius: 11px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #6366F1, #8B5CF6);
+      color: #FFFFFF;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(99, 102, 241, 0.25);
+      transition: transform 0.14s ease;
+    }
+    .debt-prepay-btn:active {
+      transform: scale(0.93);
+    }
+    .debt-age-pill {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      color: #D97706;
+      margin-left: 4px;
+    }
+
+    body.theme-dark .debt-discipline-card,
+    body.theme-dark .debt-extra-section {
+      background: rgba(25, 22, 48, 0.72);
+      border-color: rgba(167, 139, 250, 0.22);
+    }
+    body.theme-dark .debt-mini-row {
+      background: rgba(34, 29, 64, 0.72);
+      border-color: rgba(167, 139, 250, 0.18);
+    }
+    body.theme-dark .ddc-bar-track {
+      background: rgba(167, 139, 250, 0.16);
+    }
+    body.theme-dark .des-badge {
+      background: rgba(129, 140, 248, 0.22);
+      color: #C7D2FE;
+    }
+    body.theme-dark .dmr-price { color: #34D399; }
+    body.theme-dark .dmr-price.is-upcoming { color: #A5B4FC; }
+
     /* =========================================================
        8. ВКЛАДКА 3: ДОХОД (КАК НА МАКЕТЕ №2)
        ========================================================= */
@@ -2607,7 +2879,7 @@
       border-radius: 34px;
       box-shadow: 0 12px 36px rgba(124, 58, 237, 0.12), 0 4px 12px rgba(0, 0, 0, 0.04);
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: repeat(4, 1fr);
       padding: 6px;
       z-index: 50;
       align-items: center;
@@ -4174,7 +4446,7 @@
       position: absolute;
       top: 5px;
       left: 6px;
-      width: calc((100% - 12px) / 3);
+      width: calc((100% - 12px) / 4);
       height: calc(100% - 10px);
       border-radius: 26px;
       z-index: 1; /* строго ПОД иконками и текстом — ничего не размыливает */
@@ -5343,6 +5615,354 @@
       box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
     }
     .easter-egg-close-btn:active { transform: scale(0.96); }
+
+    /* Экран «Ученики» — единый Liquid Glass стиль, плавный слайдер и аккордеон */
+    .students-hero-card {
+      padding: 16px;
+      margin-bottom: 12px;
+      border-radius: 26px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.78), rgba(244, 240, 255, 0.62));
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border: 1.5px solid rgba(255, 255, 255, 0.90);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+        0 14px 34px -8px rgba(79, 70, 229, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .students-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .students-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .students-banner-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(99, 102, 241, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .students-banner-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+    .students-banner-count {
+      font-size: 22px;
+      font-weight: 900;
+      color: #1E1B4B;
+      letter-spacing: -0.4px;
+      line-height: 1.15;
+    }
+    .students-lessons-pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.11);
+      border: 1px solid rgba(99, 102, 241, 0.18);
+      color: #4F46E5;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .students-mode-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 4px;
+      border-radius: 16px;
+      background: rgba(99, 102, 241, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: inset 0 1px 2px rgba(79, 70, 229, 0.06);
+    }
+    .students-mode-slider {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: calc(50% - 4px);
+      height: calc(100% - 8px);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.12), inset 0 1px 1px #FFFFFF;
+      transition: transform 0.34s cubic-bezier(0.34, 1.36, 0.64, 1);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .students-mode-track.is-month .students-mode-slider {
+      transform: translateX(100%);
+    }
+    .students-mode-btn {
+      position: relative;
+      z-index: 2;
+      height: 36px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: #64748B;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: color 0.22s ease, transform 0.15s ease;
+    }
+    .students-mode-btn:active { transform: scale(0.97); }
+    .students-mode-btn.is-active {
+      color: #4F46E5;
+      font-weight: 800;
+    }
+    .students-period-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 6px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+    }
+    .students-period-arrow {
+      width: 32px;
+      height: 32px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.82);
+      color: #4F46E5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .students-period-arrow:active { transform: scale(0.92); }
+    .students-period-label {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #1E1B4B;
+    }
+    .students-search-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .students-search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #818CF8;
+      pointer-events: none;
+    }
+    .students-search-input {
+      width: 100%;
+      height: 42px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.60);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      padding: 0 14px 0 40px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1E1B4B;
+      outline: none;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.92), 0 6px 16px rgba(79, 70, 229, 0.06);
+      transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .students-search-input:focus {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(99, 102, 241, 0.45);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+    }
+    .students-list-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 18px;
+      transition: opacity 0.18s ease, transform 0.22s ease;
+    }
+    .students-list-stack.is-switching {
+      opacity: 0.35;
+      transform: translateY(4px);
+    }
+    .student-stat-row {
+      display: flex;
+      flex-direction: column;
+      padding: 12px 14px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.66);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.94),
+        0 8px 22px -6px rgba(79, 70, 229, 0.10);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      animation: springCardIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .student-stat-row:active {
+      transform: scale(0.985);
+    }
+    .student-stat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .student-stat-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+    .student-avatar-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 5px 12px rgba(79, 70, 229, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .student-stat-name {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #1E1B4B;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .student-stat-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+    .student-stat-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .student-count-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.18);
+      color: #4338CA;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .student-count-pill.is-zero {
+      background: rgba(148, 163, 184, 0.12);
+      border-color: rgba(148, 163, 184, 0.18);
+      color: #64748B;
+    }
+    .student-quick-add-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      border: 1px solid rgba(99, 102, 241, 0.18);
+      background: rgba(99, 102, 241, 0.10);
+      color: #4F46E5;
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .student-quick-add-btn:active { transform: scale(0.9); }
+    .student-details-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+    .student-stat-row.is-expanded .student-details-collapse {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .student-details-inner {
+      overflow: hidden;
+    }
+    .student-details-list {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed rgba(99, 102, 241, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .student-detail-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+    }
+    body.theme-dark .students-hero-card,
+    body.theme-dark .student-stat-row {
+      background: linear-gradient(155deg, rgba(35, 28, 68, 0.76), rgba(22, 18, 46, 0.68)) !important;
+      border-color: rgba(167, 139, 250, 0.22) !important;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    }
+    body.theme-dark .students-banner-count,
+    body.theme-dark .students-period-label,
+    body.theme-dark .student-stat-name {
+      color: #F5F3FF !important;
+    }
+    body.theme-dark .students-mode-track,
+    body.theme-dark .students-period-nav,
+    body.theme-dark .students-search-input {
+      background: rgba(24, 19, 50, 0.74) !important;
+      border-color: rgba(167, 139, 250, 0.22) !important;
+      color: #F5F3FF !important;
+    }
+    body.theme-dark .students-mode-slider {
+      background: linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%);
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+    }
+    body.theme-dark .students-mode-btn { color: #A5B4FC; }
+    body.theme-dark .students-mode-btn.is-active { color: #FFFFFF; }
+    body.theme-dark .students-period-arrow {
+      background: rgba(46, 38, 86, 0.78);
+      border-color: rgba(167, 139, 250, 0.25);
+      color: #E0E7FF;
+    }
+    body.theme-dark .students-lessons-pill,
+    body.theme-dark .student-count-pill,
+    body.theme-dark .student-quick-add-btn {
+      background: rgba(139, 92, 246, 0.22);
+      border-color: rgba(167, 139, 250, 0.28);
+      color: #DDD6FE;
+    }
+    body.theme-dark .student-count-pill.is-zero {
+      background: rgba(148, 163, 184, 0.12);
+      border-color: rgba(148, 163, 184, 0.18);
+      color: #94A3B8;
+    }
+    body.theme-dark .student-detail-item { color: #CBD5E1; }
 </style>
 </head>
 <body>
@@ -5512,7 +6132,58 @@
     </section>
 
     <!-- =========================================================
-         ЭКРАН 2: ДОЛЖНИКИ
+         ЭКРАН 2: УЧЕНИКИ (ПО АЛФАВИТУ + ЗАНЯТИЯ ЗА НЕДЕЛЮ / МЕСЯЦ)
+         ========================================================= -->
+    <section id="tabStudents" class="screen-tab">
+      <div class="students-hero-card">
+        <div class="students-hero-top">
+          <div class="students-banner-left">
+            <div class="students-banner-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width: 22px; height: 22px;">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="students-banner-label">Всего учеников</div>
+              <div id="studentsTotalCount" class="students-banner-count">0</div>
+            </div>
+          </div>
+          <span id="studentsTotalLessonsPill" class="students-lessons-pill">0 занятий</span>
+        </div>
+
+        <div id="studentsModeTrack" class="students-mode-track">
+          <div class="students-mode-slider" aria-hidden="true"></div>
+          <button type="button" id="studentsModeWeekBtn" class="students-mode-btn is-active">За неделю</button>
+          <button type="button" id="studentsModeMonthBtn" class="students-mode-btn">За месяц</button>
+        </div>
+
+        <div class="students-period-nav">
+          <button type="button" id="studentsPrevPeriodBtn" class="students-period-arrow" aria-label="Предыдущий период">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px;"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <span id="studentsPeriodLabel" class="students-period-label">Эта неделя</span>
+          <button type="button" id="studentsNextPeriodBtn" class="students-period-arrow" aria-label="Следующий период">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px;"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="studentsSearchWrap" class="students-search-wrap" style="display: none;">
+        <svg class="students-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" id="studentsSearchInput" class="students-search-input" placeholder="Поиск ученика по имени..." autocomplete="off" />
+      </div>
+
+      <div id="studentsListContainer" class="students-list-stack"></div>
+    </section>
+
+    <!-- =========================================================
+         ЭКРАН 3: ДОЛЖНИКИ
          ========================================================= -->
     <section id="tabDebtors" class="screen-tab">
       <div class="debt-top-banner">
@@ -5533,6 +6204,8 @@
       <div id="debtorsListContainer">
         <!-- Список должников или карточка с хлопушкой 3D -->
       </div>
+
+      <div id="debtExtraContainer" class="debt-extra-stack"></div>
     </section>
 
     <!-- =========================================================
@@ -5741,6 +6414,16 @@
           <line x1="3" y1="10" x2="21" y2="10"></line>
         </svg>
         <span>Расписание</span>
+      </button>
+
+      <button type="button" class="cap-nav-btn" data-tab="tabStudents">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
+        <span>Ученики</span>
       </button>
 
       <button type="button" class="cap-nav-btn" data-tab="tabDebtors">
@@ -6569,8 +7252,20 @@
 
       // Вкладки
       const tabSchedule = document.getElementById('tabSchedule');
+      const tabStudents = document.getElementById('tabStudents');
       const tabDebtors = document.getElementById('tabDebtors');
       const tabIncome = document.getElementById('tabIncome');
+      const studentsTotalCount = document.getElementById('studentsTotalCount');
+      const studentsTotalLessonsPill = document.getElementById('studentsTotalLessonsPill');
+      const studentsModeTrack = document.getElementById('studentsModeTrack');
+      const studentsModeWeekBtn = document.getElementById('studentsModeWeekBtn');
+      const studentsModeMonthBtn = document.getElementById('studentsModeMonthBtn');
+      const studentsPrevPeriodBtn = document.getElementById('studentsPrevPeriodBtn');
+      const studentsPeriodLabel = document.getElementById('studentsPeriodLabel');
+      const studentsNextPeriodBtn = document.getElementById('studentsNextPeriodBtn');
+      const studentsSearchWrap = document.getElementById('studentsSearchWrap');
+      const studentsSearchInput = document.getElementById('studentsSearchInput');
+      const studentsListContainer = document.getElementById('studentsListContainer');
       const navBtns = document.querySelectorAll('.cap-nav-btn');
       const debtBadgeCounter = document.getElementById('debtBadgeCounter');
       const totalDebtAmount = document.getElementById('totalDebtAmount');
@@ -7328,6 +8023,135 @@
       // =========================================================
       // ВКЛАДКА 2: ДОЛЖНИКИ (КАК НА МАКЕТЕ №2)
       // =========================================================
+      const debtExtraContainer = document.getElementById('debtExtraContainer');
+
+      function getDebtAgeLabel(dateStr) {
+        const todayStr = getTodayDateStr();
+        const [ty, tm, td] = todayStr.split('-').map(Number);
+        const [ly, lm, ld] = dateStr.split('-').map(Number);
+        const diffDays = Math.round((new Date(ty, tm - 1, td) - new Date(ly, lm - 1, ld)) / 86400000);
+        if (diffDays <= 0) return 'Сегодня';
+        if (diffDays === 1) return 'Вчера';
+        return `${diffDays} дн. назад`;
+      }
+
+      function triggerCongratsSparkles(wrapEl) {
+        if (!wrapEl) return;
+        wrapEl.classList.remove('is-bursting');
+        void wrapEl.offsetWidth;
+        wrapEl.classList.add('is-bursting');
+        const colors = ['#34D399', '#6366F1', '#A78BFA', '#FBBF24', '#38BDF8', '#F472B6'];
+        for (let i = 0; i < 12; i++) {
+          const dot = document.createElement('span');
+          dot.className = 'debt-sparkle';
+          const angle = (Math.PI * 2 * i) / 12 + (Math.random() * 0.3 - 0.15);
+          const dist = 42 + Math.random() * 26;
+          dot.style.left = '50%';
+          dot.style.top = '50%';
+          dot.style.marginLeft = '-4px';
+          dot.style.marginTop = '-4px';
+          dot.style.background = colors[i % colors.length];
+          dot.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+          dot.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+          wrapEl.appendChild(dot);
+          setTimeout(() => dot.remove(), 750);
+        }
+      }
+
+      function renderDebtExtraSection(debtors) {
+        if (!debtExtraContainer) return;
+
+        const upcomingUnpaid = lessons
+          .filter(l => !l.paid && !isLessonOverdueDebt(l))
+          .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))
+          .slice(0, 5);
+
+        const recentPaid = lessons
+          .filter(l => l.paid)
+          .sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time))
+          .slice(0, 4);
+
+        let html = '';
+
+        // 1. Скоро к оплате (предстоящие неоплаченные занятия)
+        if (upcomingUnpaid.length > 0) {
+          const upcomingSum = upcomingUnpaid.reduce((s, l) => s + (Number(l.price) || 0), 0);
+          html += `
+            <div class="debt-extra-section">
+              <div class="des-head">
+                <div class="des-title">
+                  <span>⏳</span>
+                  <span>Скоро к оплате</span>
+                </div>
+                <span class="des-badge">${formatMoney(upcomingSum)}</span>
+              </div>
+              <div class="des-list">
+                ${upcomingUnpaid.map(item => {
+                  const [y, m, d] = item.date.split('-').map(Number);
+                  const dStr = new Date(y, m - 1, d).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+                  const initial = escapeHtml((item.studentName.trim()[0] || '?').toUpperCase());
+                  const grad = typeof getStudentAvatarGradient === 'function' ? getStudentAvatarGradient(item.studentName) : 'linear-gradient(135deg, #6366F1, #8B5CF6)';
+                  return `
+                    <div class="debt-mini-row" data-edit-id="${item.id}">
+                      <div class="dmr-left">
+                        <div class="dmr-avatar" style="background: ${grad};">${initial}</div>
+                        <div class="dmr-info">
+                          <div class="dmr-name">${escapeHtml(item.studentName)}</div>
+                          <div class="dmr-meta">${dStr}, ${escapeHtml(item.time)}</div>
+                        </div>
+                      </div>
+                      <div class="dmr-right">
+                        <span class="dmr-price is-upcoming">${formatMoney(item.price)}</span>
+                        <button type="button" class="debt-prepay-btn" data-action="prepay" data-id="${item.id}">Оплатить</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        // 3. Последние поступления (когда долгов нет)
+        if (debtors.length === 0 && recentPaid.length > 0) {
+          html += `
+            <div class="debt-extra-section">
+              <div class="des-head">
+                <div class="des-title">
+                  <span>✨</span>
+                  <span>Последние поступления</span>
+                </div>
+                <span class="des-badge">${recentPaid.length} ур.</span>
+              </div>
+              <div class="des-list">
+                ${recentPaid.map(item => {
+                  const [y, m, d] = item.date.split('-').map(Number);
+                  const dStr = new Date(y, m - 1, d).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+                  const initial = escapeHtml((item.studentName.trim()[0] || '?').toUpperCase());
+                  const grad = typeof getStudentAvatarGradient === 'function' ? getStudentAvatarGradient(item.studentName) : 'linear-gradient(135deg, #10B981, #34D399)';
+                  return `
+                    <div class="debt-mini-row" data-edit-id="${item.id}">
+                      <div class="dmr-left">
+                        <div class="dmr-avatar" style="background: ${grad};">${initial}</div>
+                        <div class="dmr-info">
+                          <div class="dmr-name">${escapeHtml(item.studentName)}</div>
+                          <div class="dmr-meta">✓ ${dStr}, ${escapeHtml(item.time)}</div>
+                        </div>
+                      </div>
+                      <div class="dmr-right">
+                        <span class="dmr-price">+${formatMoney(item.price)}</span>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        debtExtraContainer.innerHTML = html;
+      }
+
       function renderDebtors() {
         const debtors = lessons
           .filter(l => isLessonOverdueDebt(l))
@@ -7363,7 +8187,7 @@
           }
           debtorsListContainer.innerHTML = `
             <div class="congrats-card">
-              <div class="congrats-emblem-wrap">
+              <div class="congrats-emblem-wrap" data-action="celebrate-clear" title="Нажмите для мини-салюта">
                 <div class="congrats-emblem-core">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="width: 28px; height: 28px;">
                     <polyline points="20 6 9 17 4 12"></polyline>
@@ -7378,6 +8202,7 @@
               </button>
             </div>
           `;
+          renderDebtExtraSection(debtors);
           return;
         }
 
@@ -7427,6 +8252,7 @@
                 <div class="lic-info">
                   <div style="font-size: 11.5px; font-weight: 700; color: #D97706; margin-bottom: 2px;">
                     📅 ${dStr}, ${escapeHtml(item.time)}–${escapeHtml(endT)}
+                    <span class="debt-age-pill">${getDebtAgeLabel(item.date)}</span>
                   </div>
                   <div class="lic-name">
                     ${escapeHtml(item.studentName)}
@@ -7448,6 +8274,7 @@
         html += '</div>';
 
         debtorsListContainer.innerHTML = html;
+        renderDebtExtraSection(debtors);
       }
 
       if (debtorSummaryChips) {
@@ -7490,6 +8317,12 @@
       }
 
       debtorsListContainer.addEventListener('click', (e) => {
+        const celebrateEl = e.target.closest('[data-action="celebrate-clear"]');
+        if (celebrateEl) {
+          triggerCongratsSparkles(celebrateEl);
+          showToast('Все расчёты в полном порядке! ✨');
+          return;
+        }
         const goSchedBtn = e.target.closest('[data-action="go-schedule"]');
         if (goSchedBtn) {
           switchTabByIndex(0);
@@ -7507,6 +8340,22 @@
           if (item) openModalForEdit(item);
         }
       });
+
+      if (debtExtraContainer) {
+        debtExtraContainer.addEventListener('click', (e) => {
+          const prepayBtn = e.target.closest('[data-action="prepay"]');
+          if (prepayBtn) {
+            e.stopPropagation();
+            togglePayment(prepayBtn.dataset.id);
+            return;
+          }
+          const row = e.target.closest('[data-edit-id]');
+          if (row) {
+            const item = lessons.find(l => l.id === row.dataset.editId);
+            if (item) openModalForEdit(item);
+          }
+        });
+      }
 
       // =========================================================
       // ВКЛАДКА 3: ДОХОД (ЗОЛОТАЯ КАРТОЧКА + ДЕНЬ / НЕДЕЛЯ / МЕСЯЦ / ГОД)
@@ -9700,9 +10549,260 @@
         reader.readAsText(file);
       });
 
+      let studentsViewMode = 'week'; // 'week' | 'month'
+      let studentsWeekStart = getMondayOfWeek(new Date());
+      let studentsMonthDate = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+
+      function pluralLessonsRu(n) {
+        const abs = Math.abs(n) % 100;
+        const n1 = abs % 10;
+        if (abs > 10 && abs < 20) return 'занятий';
+        if (n1 > 1 && n1 < 5) return 'занятия';
+        if (n1 === 1) return 'занятие';
+        return 'занятий';
+      }
+
+      const STUDENT_AVATAR_GRADIENTS = [
+        'linear-gradient(135deg, #6366F1, #8B5CF6)',
+        'linear-gradient(135deg, #EC4899, #F43F5E)',
+        'linear-gradient(135deg, #10B981, #059669)',
+        'linear-gradient(135deg, #0EA5E9, #6366F1)',
+        'linear-gradient(135deg, #F59E0B, #EA580C)',
+        'linear-gradient(135deg, #8B5CF6, #D946EF)'
+      ];
+
+      function getStudentAvatarGradient(name) {
+        let hash = 0;
+        for (let i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
+        return STUDENT_AVATAR_GRADIENTS[hash % STUDENT_AVATAR_GRADIENTS.length];
+      }
+
+      function animateStudentsSwitch() {
+        if (!studentsListContainer) return;
+        studentsListContainer.classList.add('is-switching');
+        setTimeout(() => {
+          renderStudents();
+          studentsListContainer.classList.remove('is-switching');
+        }, 120);
+      }
+
+      function renderStudents() {
+        if (!studentsListContainer) return;
+
+        // Собираем всех уникальных учеников из журнала
+        const studentMap = new Map();
+        lessons.forEach(l => {
+          const rawName = String(l.studentName || '').trim();
+          if (!rawName) return;
+          const key = rawName.toLowerCase();
+          if (!studentMap.has(key)) {
+            studentMap.set(key, { name: rawName, count: 0, altCount: 0, paidSum: 0, periodLessons: [] });
+          }
+        });
+
+        let periodLabelText = '';
+        let dateInPeriodFn;
+        let altDateFn;
+
+        if (studentsViewMode === 'week') {
+          const mon = new Date(studentsWeekStart);
+          const sun = new Date(mon);
+          sun.setDate(mon.getDate() + 6);
+          const monStr = formatDateToIso(mon);
+          const sunStr = formatDateToIso(sun);
+          const monFmt = mon.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' }).replace('.', '');
+          const sunFmt = sun.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' }).replace('.', '');
+          periodLabelText = `${monFmt} — ${sunFmt}`;
+          dateInPeriodFn = (iso) => iso >= monStr && iso <= sunStr;
+
+          const mYear = mon.getFullYear();
+          const mMonth = mon.getMonth();
+          const monthPrefix = `${mYear}-${String(mMonth + 1).padStart(2, '0')}-`;
+          altDateFn = (iso) => iso.startsWith(monthPrefix);
+        } else {
+          const y = studentsMonthDate.getFullYear();
+          const m = studentsMonthDate.getMonth();
+          const monthName = studentsMonthDate.toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' });
+          periodLabelText = monthName.charAt(0).toUpperCase() + monthName.slice(1);
+          const monthPrefix = `${y}-${String(m + 1).padStart(2, '0')}-`;
+          dateInPeriodFn = (iso) => iso.startsWith(monthPrefix);
+          altDateFn = () => true;
+        }
+
+        if (studentsPeriodLabel) studentsPeriodLabel.textContent = periodLabelText;
+        if (studentsModeTrack) studentsModeTrack.classList.toggle('is-month', studentsViewMode === 'month');
+        if (studentsModeWeekBtn) studentsModeWeekBtn.classList.toggle('is-active', studentsViewMode === 'week');
+        if (studentsModeMonthBtn) studentsModeMonthBtn.classList.toggle('is-active', studentsViewMode === 'month');
+
+        let totalPeriodLessons = 0;
+        lessons.forEach(l => {
+          if (l.absent || !l.date) return;
+          const key = String(l.studentName || '').trim().toLowerCase();
+          const entry = studentMap.get(key);
+          if (!entry) return;
+          if (dateInPeriodFn(l.date)) {
+            entry.count++;
+            totalPeriodLessons++;
+            if (l.paid) entry.paidSum += (Number(l.price) || 0);
+            entry.periodLessons.push(l);
+          }
+          if (altDateFn(l.date)) {
+            entry.altCount++;
+          }
+        });
+
+        const allSorted = Array.from(studentMap.values())
+          .sort((a, b) => a.name.localeCompare(b.name, 'ru', { sensitivity: 'base' }));
+
+        if (studentsTotalCount) studentsTotalCount.textContent = String(allSorted.length);
+        if (studentsTotalLessonsPill) {
+          studentsTotalLessonsPill.textContent = `${totalPeriodLessons} ${pluralLessonsRu(totalPeriodLessons)}`;
+        }
+        if (studentsSearchWrap) {
+          studentsSearchWrap.style.display = allSorted.length > 1 ? 'block' : 'none';
+        }
+
+        const query = studentsSearchInput ? studentsSearchInput.value.trim().toLowerCase() : '';
+        const visibleStudents = query
+          ? allSorted.filter(st => st.name.toLowerCase().includes(query))
+          : allSorted;
+
+        if (allSorted.length === 0) {
+          studentsListContainer.innerHTML = `
+            <div class="empty-purple-card">
+              <h3 class="empty-card-heading">Пока нет учеников</h3>
+              <p class="empty-card-sub">Запишите первое занятие в расписании — ученик сразу появится здесь в списке по алфавиту.</p>
+            </div>
+          `;
+          return;
+        }
+
+        if (visibleStudents.length === 0) {
+          studentsListContainer.innerHTML = `
+            <div class="empty-purple-card">
+              <h3 class="empty-card-heading">Никого не найдено</h3>
+              <p class="empty-card-sub">Попробуйте изменить запрос поиска.</p>
+            </div>
+          `;
+          return;
+        }
+
+        const unitSuffix = studentsViewMode === 'week' ? 'в нед.' : 'в мес.';
+        studentsListContainer.innerHTML = visibleStudents.map((st, idx) => {
+          const firstChar = st.name.charAt(0).toUpperCase() || '?';
+          const altText = studentsViewMode === 'week'
+            ? `В месяце: ${st.altCount} ${pluralLessonsRu(st.altCount)}`
+            : `Всего: ${st.altCount} ${pluralLessonsRu(st.altCount)}`;
+          const paidPart = st.paidSum > 0 ? ` • ${formatMoney(st.paidSum)}` : '';
+
+          const sortedPeriodLessons = [...st.periodLessons].sort((a, b) =>
+            (a.date + ' ' + (a.time || '')).localeCompare(b.date + ' ' + (b.time || ''))
+          );
+          const detailsRowsHtml = sortedPeriodLessons.length
+            ? sortedPeriodLessons.map(pl => {
+                const [py, pm, pd] = pl.date.split('-').map(Number);
+                const dFmt = new Date(py, pm - 1, pd).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+                const payBadge = pl.paid ? '✓ Оплачено' : 'Не оплачено';
+                return `
+                  <div class="student-detail-item">
+                    <span>${escapeHtml(dFmt)}, ${escapeHtml(pl.time || '')}</span>
+                    <span style="color: ${pl.paid ? '#059669' : '#D97706'}; font-weight: 700;">${payBadge} • ${formatMoney(pl.price)}</span>
+                  </div>
+                `;
+              }).join('')
+            : `<div class="student-detail-item"><span>За выбранный период занятий не было</span></div>`;
+
+          return `
+            <div class="student-stat-row" style="animation-delay: ${Math.min(idx * 0.03, 0.25)}s;">
+              <div class="student-stat-head">
+                <div class="student-stat-left">
+                  <div class="student-avatar-circle" style="background: ${getStudentAvatarGradient(st.name)};">${escapeHtml(firstChar)}</div>
+                  <div style="min-width: 0; flex: 1;">
+                    <div class="student-stat-name">${escapeHtml(st.name)}</div>
+                    <div class="student-stat-sub">${escapeHtml(altText + paidPart)}</div>
+                  </div>
+                </div>
+                <div class="student-stat-right">
+                  <span class="student-count-pill ${st.count === 0 ? 'is-zero' : ''}">${st.count} ${pluralLessonsRu(st.count)} ${unitSuffix}</span>
+                  <button type="button" class="student-quick-add-btn" data-quick-student="${escapeHtml(st.name)}" title="Записать урок" aria-label="Записать урок">＋</button>
+                </div>
+              </div>
+              <div class="student-details-collapse">
+                <div class="student-details-inner">
+                  <div class="student-details-list">
+                    ${detailsRowsHtml}
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      if (studentsListContainer) {
+        studentsListContainer.addEventListener('click', (e) => {
+          const addBtn = e.target.closest('[data-quick-student]');
+          if (addBtn) {
+            e.stopPropagation();
+            const studentName = addBtn.dataset.quickStudent;
+            openModalForAdd();
+            if (formStudentName) formStudentName.value = studentName;
+            return;
+          }
+          const card = e.target.closest('.student-stat-row');
+          if (card) card.classList.toggle('is-expanded');
+        });
+      }
+
+      if (studentsSearchInput) {
+        studentsSearchInput.addEventListener('input', () => renderStudents());
+      }
+
+      if (studentsModeWeekBtn) {
+        studentsModeWeekBtn.addEventListener('click', () => {
+          if (studentsViewMode === 'week') return;
+          studentsViewMode = 'week';
+          if (studentsModeTrack) studentsModeTrack.classList.remove('is-month');
+          studentsModeWeekBtn.classList.add('is-active');
+          if (studentsModeMonthBtn) studentsModeMonthBtn.classList.remove('is-active');
+          animateStudentsSwitch();
+        });
+      }
+      if (studentsModeMonthBtn) {
+        studentsModeMonthBtn.addEventListener('click', () => {
+          if (studentsViewMode === 'month') return;
+          studentsViewMode = 'month';
+          if (studentsModeTrack) studentsModeTrack.classList.add('is-month');
+          studentsModeMonthBtn.classList.add('is-active');
+          if (studentsModeWeekBtn) studentsModeWeekBtn.classList.remove('is-active');
+          animateStudentsSwitch();
+        });
+      }
+      if (studentsPrevPeriodBtn) {
+        studentsPrevPeriodBtn.addEventListener('click', () => {
+          if (studentsViewMode === 'week') {
+            studentsWeekStart.setDate(studentsWeekStart.getDate() - 7);
+          } else {
+            studentsMonthDate = new Date(studentsMonthDate.getFullYear(), studentsMonthDate.getMonth() - 1, 1);
+          }
+          animateStudentsSwitch();
+        });
+      }
+      if (studentsNextPeriodBtn) {
+        studentsNextPeriodBtn.addEventListener('click', () => {
+          if (studentsViewMode === 'week') {
+            studentsWeekStart.setDate(studentsWeekStart.getDate() + 7);
+          } else {
+            studentsMonthDate = new Date(studentsMonthDate.getFullYear(), studentsMonthDate.getMonth() + 1, 1);
+          }
+          animateStudentsSwitch();
+        });
+      }
+
       function renderAll() {
         renderCalendarStrip();
         renderDayLessons();
+        renderStudents();
         renderDebtors();
         renderIncome();
       }
@@ -9737,8 +10837,9 @@
 
       function updateLensPosition(index, pressing = false) {
         if (!liquidGlassLens || !bottomCapsuleBar) return;
+        const count = tabButtonsArr.length || 4;
         const barWidth = bottomCapsuleBar.clientWidth - 12;
-        const step = barWidth / 3;
+        const step = barWidth / count;
         const targetX = index * step;
         const scaleVal = pressing ? 'scale(1.18, 1.24)' : 'scale(1, 1)';
         liquidGlassLens.style.transform = `translate3d(${targetX}px, 0, 0) ${scaleVal}`;
@@ -9752,10 +10853,14 @@
         targetBtn.classList.add('active');
 
         const targetId = targetBtn.dataset.tab;
-        [tabSchedule, tabDebtors, tabIncome].forEach(pane => pane.classList.remove('active'));
-        document.getElementById(targetId).classList.add('active');
+        [tabSchedule, tabStudents, tabDebtors, tabIncome].forEach(pane => {
+          if (pane) pane.classList.remove('active');
+        });
+        const activePane = document.getElementById(targetId);
+        if (activePane) activePane.classList.add('active');
 
         fabAddBtn.style.display = (targetId === 'tabSchedule') ? 'flex' : 'none';
+        if (targetId === 'tabStudents') renderStudents();
         if (targetId === 'tabDebtors') renderDebtors();
         if (targetId === 'tabIncome') renderIncome();
         if (targetId === 'tabSchedule') renderCalendarStrip();
@@ -9769,16 +10874,18 @@
         window.addEventListener('resize', () => updateLensPosition(activeTabIndex, false));
 
         const getIndexFromClientX = (clientX) => {
+          const count = tabButtonsArr.length || 4;
           const rect = bottomCapsuleBar.getBoundingClientRect();
           const relX = Math.max(0, Math.min(rect.width - 12, clientX - rect.left - 6));
-          const step = (rect.width - 12) / 3;
-          return Math.min(2, Math.max(0, Math.floor(relX / step)));
+          const step = (rect.width - 12) / count;
+          return Math.min(count - 1, Math.max(0, Math.floor(relX / step)));
         };
 
         const moveLensToClientX = (clientX) => {
+          const count = tabButtonsArr.length || 4;
           const rect = bottomCapsuleBar.getBoundingClientRect();
           const barInner = rect.width - 12;
-          const step = barInner / 3;
+          const step = barInner / count;
           const rawX = clientX - rect.left - 6 - step / 2;
           const clampedX = Math.max(-6, Math.min(barInner - step + 6, rawX));
           const vx = lastPointerX ? (clientX - lastPointerX) : 0;
