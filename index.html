@@ -8062,12 +8062,12 @@
         if (!debtExtraContainer) return;
 
         const upcomingUnpaid = lessons
-          .filter(l => !l.paid && !isLessonOverdueDebt(l))
+          .filter(l => !l.paid && !l.absent && !isLessonOverdueDebt(l))
           .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))
           .slice(0, 5);
 
         const recentPaid = lessons
-          .filter(l => l.paid)
+          .filter(l => l.paid && !l.absent)
           .sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time))
           .slice(0, 4);
 
